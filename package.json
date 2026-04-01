@@ -1,0 +1,9 @@
+{
+  "name": "mercado-pro",
+  "version": "1.0.0",
+  "description": "Sistema de Mercado Premium",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve ."
+  }
+}

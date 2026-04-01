@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Market | Sistema de Mercado</title>
+  <meta name="description" content="Um sistema de mercado moderno, rápido e elegante para gerenciar seu estoque e vendas.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="glass">
+    <div class="logo">MERCADO PRO</div>
+    <div class="nav-links">
+      <button id="nav-store" class="active">Loja</button>
+      <button id="nav-admin">Admin</button>
+    </div>
+    <div class="cart-btn">
+      <button id="open-cart" class="btn-add">🛒 Carrinho (<span id="cart-count">0</span>)</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    
+    <!-- Store View -->
+    <section id="store-view">
+      <!-- Hero Section -->
+      <div class="hero-section glass">
+        <div class="hero-content">
+          <h1>Frescor e Qualidade <span class="gradient-text">na Sua Mesa</span></h1>
+          <p>O melhor mercado digital com entrega ultra-rápida e produtos selecionados diariamente.</p>
+          <div class="hero-stats">
+            <div class="h-stat"><span>+2k</span> Produtos</div>
+            <div class="h-stat"><span>30min</span> Entrega</div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80" alt="Fresh Produce">
+        </div>
+      </div>
+
+      <header style="margin-bottom: 2rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <h2>Nossos Produtos</h2>
+          <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Buscar produtos..." style="max-width: 300px;">
+          </div>
+        </div>
+        
+        <!-- Category Chips -->
+        <div id="category-filters" class="category-filters">
+          <button class="chip active" data-category="all">Todos</button>
+          <!-- Categories will be injected here -->
+        </div>
+      </header>
+      
+      <div id="product-grid" class="product-grid">
+        <!-- Products will be injected here -->
+      </div>
+    </section>
+
+    <!-- Admin View -->
+    <section id="admin-view" class="admin-view">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1>Painel de Controle</h1>
+        <button id="btn-new-product" class="btn-add">+ Novo Produto</button>
+      </div>
+
+      <!-- Admin Stats Dashboard -->
+      <div class="admin-dashboard-stats">
+        <div class="stat-card glass">
+          <span class="stat-label">Valor Total Estoque</span>
+          <span id="stat-total-value" class="stat-value">R$ 0,00</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-label">Itens Únicos</span>
+          <span id="stat-total-items" class="stat-value">0</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-label">Baixo Estoque (< 10)</span>
+          <span id="stat-low-stock" class="stat-value" style="color: #fca5a5;">0</span>
+        </div>
+      </div>
+
+      <div class="glass" style="padding: 1rem; overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--glass-border); color: var(--text-secondary);">
+              <th style="padding: 1rem;">Produto</th>
+              <th style="padding: 1rem;">Categoria</th>
+              <th style="padding: 1rem;">Preço</th>
+              <th style="padding: 1rem;">Estoque</th>
+              <th style="padding: 1rem;">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-table-body">
+            <!-- Table rows will be injected here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Cart Sidebar -->
+  <div id="cart-overlay" class="cart-overlay">
+    <aside id="cart-sidebar" class="cart-sidebar">
+      <div class="cart-header">
+        <h2>Seu Carrinho</h2>
+        <button id="close-cart" style="background:none; border:none; color:white; font-size: 1.5rem; cursor:pointer;">&times;</button>
+      </div>
+      <div id="cart-items" class="cart-items">
+        <!-- Cart items here -->
+      </div>
+      <div class="cart-footer" style="padding-top: 2rem; border-top: 1px solid var(--glass-border);">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-weight: 700;">
+          <span>Total:</span>
+          <span id="cart-total">R$ 0,00</span>
+        </div>
+        <button id="checkout-btn" class="btn-add" style="width: 100%; padding: 1rem; font-size: 1.1rem;">Finalizar Compra</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal Admin -->
+  <div id="product-modal" class="cart-overlay">
+    <div class="glass modal-content">
+      <h2 id="modal-title" style="margin-bottom: 1.5rem;">Novo Produto</h2>
+      <form id="product-form">
+        <input type="hidden" id="edit-id">
+        <div class="form-group">
+          <label>Nome do Produto</label>
+          <input type="text" id="prod-name" required placeholder="Ex: Maçã Gala">
+        </div>
+        <div class="form-group">
+          <label>Preço (R$)</label>
+          <input type="number" step="0.01" id="prod-price" required placeholder="0.00">
+        </div>
+        <div class="form-group">
+          <label>Categoria</label>
+          <input type="text" id="prod-category" required placeholder="Ex: Frutas">
+        </div>
+        <div class="form-group">
+          <label>Imagem do Produto</label>
+          <input type="file" id="prod-image-file" accept="image/*">
+          <input type="hidden" id="prod-image-base64">
+          <div id="image-preview-container" style="display: none; margin-top: 1rem; text-align: center;">
+            <img id="image-preview" style="max-width: 100%; max-height: 150px; border-radius: 8px; border: 1px solid var(--glass-border);">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Estoque</label>
+          <input type="number" id="prod-stock" required value="10">
+        </div>
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+          <button type="button" id="close-modal" style="flex: 1; padding: 0.75rem; background: #334155; border: none; color: white; border-radius: 8px; cursor: pointer;">Cancelar</button>
+          <button type="submit" class="btn-add" style="flex: 2;">Salvar Produto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="success-modal" class="cart-overlay">
+    <div class="glass modal-content" style="text-align: center; max-width: 400px;">
+      <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+      <h2>Pedido Realizado!</h2>
+      <p style="color: var(--text-secondary); margin: 1rem 0;">Muito obrigado por comprar conosco. Seu pedido já está sendo preparado.</p>
+      <button id="close-success" class="btn-add" style="width: 100%;">Voltar à Loja</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Ação realizada com sucesso!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
